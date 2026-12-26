@@ -1,0 +1,18 @@
+# bipyramid over a square, tips not above one another
+point 0 0 0
+point 6 0 0
+point 6 6 0
+point 0 6 0
+point 1 1 1
+point 5 1 -1
+face 1 2 5
+face 2 3 5
+face 3 4 5
+face 4 1 5
+face 2 1 6
+face 3 2 6
+face 4 3 6
+face 1 4 6
+from 4 5 1 24
+to 6 13 2 85
+path 4 3 2 1 5 8 7 6

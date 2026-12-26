@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlist{nosep}
+
+\title{Can a Shortest Path Visit Every Face? The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``Can a Shortest Path Visit Every Face? Two Conjectures Settled''. The paper has the history, the credits and an outline. This document can be read without it.
+
+\paragraph{Definitions.} A \emph{solid} is a convex polyhedron. A \emph{path} runs on its surface, and a \emph{shortest path} is a path between two points such that no other path between them is shorter. A path \emph{visits} a face if it contains a point of the interior of this face; touching an edge or a vertex is not enough. We ask on which solids some shortest path visits all faces. In~\cite{src} such solids are called FGG polyhedra.
+
+It is shown in~\cite{src} that every tetrahedron has such a path, and that no box, no regular octahedron, no regular dodecahedron and no regular icosahedron has one. The paper ends with conjectures. We quote the first two:
+\begin{quote}
+Conjecture 1 Bipyramids are not FGG polyhedra.\\
+Conjecture 2 Truncated regular polyhedra and chamfered regular polyhedra are not FGG polyhedra.
+\end{quote}
+
+\paragraph{Bipyramids.} Let $B$ be a convex polygon with $n$ sides in a horizontal plane. A \emph{bipyramid} with base $B$ has two more vertices, the \emph{apices}: $O_1$ above the plane and $O_2$ below it. Its $2n$ faces are the triangles that join a side of $B$ to an apex. The apices need not be straight above each other, but the segment $O_1O_2$ passes through the interior of $B$.
+
+\begin{theorem}\label{t:yes}
+\begin{enumerate}[label=(\alph*)]
+\item Let $B$ be a triangle. For almost every choice of the two apices, some shortest path visits all six faces. (The exceptions have volume zero in the space of all pairs of apices.)
+\item Over every convex polygon $B$ there is a bipyramid on which some shortest path visits all faces.
+\item Let $B$ be a triangle with three different sides, and let the apices be straight above and below its centroid, at any two heights. Then some shortest path visits all six faces.
+\item For every $n\ge3$ and every $h>0$ there is a convex polygon with $n$ sides such that the bipyramid with apices at height $h$ straight above and below its centroid has a shortest path that visits all $2n$ faces.
+\end{enumerate}
+\end{theorem}
+
+In (d) the centroid is that of the polygon as a flat plate. For a triangle this is also the common point of the three medians.
+
+The solid of Figure~\ref{f:tip} can be built from paper. Its vertices are $P=(0,0,0)$, $Q=(7,0,0)$, $R=(8,7,0)$, and the apices are $(5,1,1)$ and $(5,1,-1)$. The shortest path from the point of the surface above $(5.1,\,1.7)$ to the point below it visits all six faces. Its length is $4.2028\ldots$
+
+\begin{figure}[ht]
+\centering
+\input{fig_tip}
+\caption{A bipyramid whose halves are mirror images. Left: the upper half, seen from above, with the upper half of a path that visits all faces. The lower half of the path is hidden exactly below. Right: the upper faces, cut open along the edge $O_1P$ and laid flat.}
+\label{f:tip}
+\end{figure}
+
+Conjecture~1 is right for the bipyramids that one may think of first.
+
+\begin{theorem}\label{t:no}
+Let $B$ be a regular polygon, and let both apices lie on the line through its centre that is perpendicular to its plane, at any two heights. Then no shortest path visits all faces.
+\end{theorem}
+
+\paragraph{Cut solids.} To \emph{truncate} a regular solid means here: cut off all vertices by planes that are perpendicular to the lines from the centre to the vertices and that all have the same distance from the centre. To \emph{chamfer} it means the same for all edges, with the lines from the centre to the midpoints of the edges. We allow every depth of the cuts for which there are faces of both kinds: something of every old face is left, and every cut makes a new face.
+
+\begin{theorem}\label{t:cut}
+On a truncated or chamfered regular solid, with cuts of any such depth, no shortest path visits all faces.
+\end{theorem}
+
+The condition on the depth is needed. If a regular tetrahedron is truncated until its old faces vanish, a regular tetrahedron is left, and it has such a path.
+
+
+
+\section{Shortest paths}\label{s:basic}
+
+\begin{lemma}\label{l:basic}
+Let $g$ be a shortest path on a solid.
+\begin{enumerate}[label=(\alph*)]
+\item No interior point of $g$ is a vertex. Near every interior point $g$ is straight, after unfolding the edge on which the point may lie.
+\item $g$ meets a face (with its boundary) in one segment, in one point or not at all.
+\item If another shortest path agrees with $g$ on a piece of positive length, the two agree until one of them ends, in both directions. So if $b$ is an interior point of $g$ and $a$ an end, the part of $g$ from $a$ to $b$ is the only shortest path from $a$ to $b$.
+\item Two points are joined by only finitely many shortest paths.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The face angles at a vertex add up to less than $360^\circ$. So a path through a vertex has an angle of less than $180^\circ$ on one side and can be shortened there. Every other point has a neighbourhood that can be laid flat.
+
+(b) A face is flat and convex. Two of its points are joined by the segment in the face, and every other path is longer.
+
+(c) Let the paths agree up to a point $z$ where neither ends. By (a) both are straight near $z$, so they also agree a little beyond $z$. For the second statement, exchange the part from $a$ to $b$ for another shortest path. The new path is as short as $g$ and agrees with $g$ after $b$, so it agrees with $g$ everywhere.
+
+(d) If $g$ contains a piece of an edge, it stays on this edge by~(a), and it is a segment of the edge. Otherwise $g$ passes through a sequence of faces, each at most once by~(b). There are finitely many such sequences. If the faces of a sequence are unfolded into the plane one after another, $g$ becomes the segment between the two end points. So there is at most one $g$ for each sequence.
+\end{proof}
+
+\section{Around the tips}\label{s:tips}
+
+On a bipyramid a shortest path $g$ from apex to apex is easy to describe. It starts at $O_1$ in some face and leaves it on the side of $B$, say $PQ$, because a straight line from a vertex of a triangle does not meet the two sides at this vertex again. The point $z$ where it crosses $PQ$ is not a vertex. Now $g$ is in the lower face at $PQ$, which has $O_2$ as a vertex, and by Lemma~\ref{l:basic}(b) it goes straight to $O_2$. (It cannot start along an edge, since it would run into a vertex of $B$.)
+
+Let $\Theta$ be the sum of all face angles at $O_1$. The \emph{half-way ray} at $O_1$ is the ray on the surface that makes the angle $\Theta/2$ with $g$ on both sides. The half-way ray at $O_2$ is defined in the same way.
+
+\begin{proposition}\label{p:tips}
+Suppose that there is only one shortest path $g$ between the apices of a bipyramid. Suppose also that at each apex the half-way ray enters the interior of one of the two faces next to the face in which $g$ starts there. Then some shortest path visits all faces.
+\end{proposition}
+\begin{proof}
+Let $g$ cross $PQ$ in $z$. We look at $O_1$ first. By symmetry we may assume that the half-way ray enters the face $O_1PR$, where $R$ is the other neighbour of $P$ on $B$. From $g$ one reaches this ray in two ways: the \emph{short way} over the edge $O_1P$, and the \emph{long way} over $O_1Q$ and all other upper edges, the last of which is $O_1R$. The long way meets all $n$ upper faces. Both ways turn by the angle $\Theta/2$.
+
+Choose a small angle $\varepsilon>0$, and a ray in the interior of the face $O_1PR$ that the long way reaches a little earlier, after the angle $\Theta/2-\varepsilon$. Let $x$ be the point on this ray at distance $\rho$ from $O_1$. Choose $y$ near $O_2$ in the same way. (Whether the long way at $O_2$ goes over $Q$ or over $P$ does not depend on what happens at $O_1$.) We claim that for small $\rho$ every shortest path $c$ from $x$ to $y$ visits all faces.
+
+A limit of shortest paths is a shortest path. So as $\rho\to0$, these paths converge to a shortest path from $O_1$ to $O_2$, and $g$ is the only one. So for small $\rho$ the path $c$ is close to $g$ everywhere, and it meets the boundary of $B$ only near $z$. Let $w$ be its first point there. It is an interior point of $PQ$, and we may assume that the angle between $O_1w$ and $O_1z$ is less than~$\varepsilon$.
+
+From $x$ to $w$ the path $c$ stays on the upper faces. It does not pass through $O_1$ and visits no face twice. So it goes round $O_1$ the short way or the long way. Let $\alpha$ be the angle from $O_1x$ to $O_1w$, measured the long way. Then
+\[
+\alpha<(\tfrac{\Theta}{2}-\varepsilon)+\varepsilon=\tfrac{\Theta}{2},
+\qquad\text{and the short way has the angle }\ \Theta-\alpha>\tfrac{\Theta}{2}>\alpha .
+\]
+Suppose $c$ goes the short way. Unfold the two faces on this way. The part of $c$ from $x$ to $w$ becomes a segment that does not contain $O_1$, so $\Theta-\alpha<180^\circ$, and by the law of cosines
+\[
+|xw|^2=\rho^2+l^2-2\rho\,l\cos(\Theta-\alpha),\qquad l=|O_1w| .
+\]
+Now unfold the faces on the long way. Here $x$ and $w$ are seen from $O_1$ under the smaller angle $\alpha$, so the segment between them is shorter. For small $\rho$ this segment lies in the unfolded faces: it crosses the ray $O_1Q$ at a point that tends to $O_1$ with $\rho$, before this point it stays close to $O_1$, and after it the segment is in the triangle $O_1PQ$. So $c$ can be shortened, a contradiction.
+
+Hence $c$ goes the long way at $O_1$ and visits all upper faces. In the same way it visits all lower faces.
+\end{proof}
+
+\section{Bipyramids with such a path}\label{s:yes}
+
+\begin{proof}[Proof of Theorem~\ref{t:yes}(a)]
+Let $B=PQR$, and let a shortest path between the apices cross $PQ$ in $z$. The faces $O_1QR$ and $O_1RP$ are both next to $O_1PQ$. The half-way ray at $O_1$ is not in the face $O_1PQ$ or on its edges. To see this, compare the two ways from $O_1z$ to the edge $O_1P$. One has the angle $\angle zO_1P$. The other has the angle
+\[
+\angle zO_1Q+\angle QO_1R+\angle RO_1P>\angle zO_1Q+\angle QO_1P>\angle zO_1P ,
+\]
+because at a vertex with three faces each face angle is less than the sum of the other two. So the half-way ray comes after $O_1P$, and by the same reason after $O_1Q$ on the other side.
+
+Therefore Proposition~\ref{p:tips} applies, except in two cases: (i) there are two shortest paths between the apices, or (ii) at one of the apices the half-way ray is the edge to the vertex opposite to the side that $g$ crosses. We show that these exceptions have volume zero. They are given by equations between continuous functions, so their volume is defined.
+
+(i) Fix $O_1$. The two paths cross different sides of $B$, in points $z_1$ and $z_2$, since over each side there is only one straight way. For $O_2$ near a given place, let $f_j(O_2)$ be the length of the shortest way over the side of $z_j$. The gradient of $f_j$ is the unit vector from $z_j$ to $O_2$. The two gradients are different, because $O_2$ is not on the line $z_1z_2$. So near each of its points the set $f_1=f_2$ is a smooth surface, and its volume is zero.
+
+(ii) Fix $O_1$ and the side $PQ$. When $z$ moves from $P$ to $Q$, the angle $\angle zO_1Q$ decreases and $\angle zO_1P$ increases. So $\angle zO_1Q+\angle QO_1R=\angle zO_1P+\angle PO_1R$ holds for at most one point $z^*$ of $PQ$. When $O_2$ moves on a line parallel to $PQ$, the crossing point $z$ moves in the same direction, as one sees by unfolding the two faces at $PQ$. So on each such line there is at most one $O_2$ that belongs to $z^*$, and these $O_2$ have volume zero. For the half-way ray at $O_2$ exchange the roles of the apices.
+
+If the exceptions have volume zero for every fixed $O_1$, or for every fixed $O_2$, they have volume zero in the space of pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:yes}(b)]
+Let $PQ$ be a side of $B$ with midpoint $z$, and let $PR$ and $QS$ be the sides next to it (for a triangle $R=S$). Choose two rays from $z$ into $B$ that are mirror images in the perpendicular bisector of $PQ$ and so close to $PQ$ that one leaves $B$ through an interior point of $PR$ and the other through an interior point of $QS$. Choose points $T_1$ and $T_2$ on these rays at the same small distance from $z$. Let $O_1$ be the point at height $h$ above $T_1$, and $O_2$ the point at depth $h$ below $T_2$.
+
+Consider the limit $h=0$: the doubly covered polygon $B$, with an upper and a lower side. The shortest way from $T_1$ on the upper side to $T_2$ on the lower side goes over $z$, by the law of reflection, and every way over another side of $B$ is longer, because $T_1$ and $T_2$ are close to~$z$. Around $T_1$ there are exactly $360^\circ$, so the half-way ray is the prolongation of the segment $zT_1$ beyond $T_1$. It goes to an interior point of $PR$. The same holds at $T_2$ with $QS$. For small $h$ all lengths and angles are close to those in the limit, so the half-way rays enter the faces at $PR$ and at $QS$, which are next to the faces at $PQ$. So Proposition~\ref{p:tips} applies.
+\end{proof}
+
+For example, take the square with vertices $(0,0),(6,0),(6,6),(0,6)$ and the apices $(1,1,1)$ and $(5,1,-1)$. Even over a regular polygon, apices away from the axis can make such a path possible.
+
+\begin{proof}[Proof of Theorem~\ref{t:yes}(c)]
+Let $c=|PQ|>b=|PR|>a=|QR|$, let $G$ be the centroid, and let $O$ be one of the apices. The distance from $G$ to a side is a third of the height on this side, so it is smallest for the longest side $PQ$. Let $F$ be the point of $PQ$ nearest to $G$. Since $PQ$ is the longest side, the angles at $P$ and $Q$ are acute, and $B$ lies between the perpendiculars to $PQ$ at $P$ and at $Q$. So $F$ is an interior point of $PQ$, and $GF$ is perpendicular to $PQ$. It is the only point of the boundary of $B$ nearest to $O_1$, and also the only one nearest to $O_2$. So $O_1FO_2$ is the only shortest path between the apices.
+
+By the proof of~(a) we only have to show that the half-way ray at $O$ is not the edge $OR$. We show
+\[
+\angle FOQ+\angle QOR<\angle FOP+\angle POR .
+\]
+Let $p,q,r$ be the distances of $O$ from $P,Q,R$. The formula for the medians gives $|GP|^2=(2b^2+2c^2-a^2)/9$ and $|GQ|^2=(2a^2+2c^2-b^2)/9$. Hence
+\[
+\delta:=p^2-q^2=|GP|^2-|GQ|^2=\tfrac13(b^2-a^2)>0 .
+\]
+The triangles $OFP$ and $OFQ$ have a right angle at $F$ and the side $OF$ in common. Since $q<p$, we have $\angle FOQ<\angle FOP$.
+
+For the other two angles let $D_Q=\tfrac12(q^2+r^2-a^2)$ and $D_P=\tfrac12(p^2+r^2-b^2)$. By the law of cosines $\cos\angle QOR=D_Q/(qr)$ and $\cos\angle POR=D_P/(pr)$. We have $D_Q-D_P=\tfrac12(-\delta+3\delta)=\delta$. If $D_Q\ge0$, then $D_Q/q>D_P/p$ is clear from $D_Q>D_P$ and $q<p$. If $D_Q=-u<0$, then $D_P=-(u+\delta)$, and we need $u/q<(u+\delta)/p$. Squared, with $p^2=q^2+\delta$, this is
+\[
+u^2(q^2+\delta)<(u+\delta)^2q^2,\qquad\text{that is,}\qquad u^2<(2u+\delta)\,q^2 .
+\]
+It holds because $u<2q^2$: on the one hand $u<a^2/2$, on the other hand $q^2\ge|GQ|^2>(2a^2+c^2)/9>a^2/3$. So $\cos\angle QOR>\cos\angle POR$ in all cases, and $\angle QOR<\angle POR$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:yes}(d)]
+Take a triangle as in~(c) and apices at height $h$ above and below $G$. The inequality just proved says that the long way at each apex goes over $Q$, and that the half-way ray enters the face at the side $PR$. Now replace the side $QR$ by a chain of $n-2$ sides from $Q$ to $R$ that lies outside the triangle, very close to $QR$, such that the new polygon is convex, and move the apices to the new centroid. All distances and angles change as little as we like. So $PQ$ is still the only side nearest to the apices, and the half-way rays still enter the faces at $PR$, which is next to $PQ$. Proposition~\ref{p:tips} applies.
+\end{proof}
+
+\section{Mirrors}\label{s:mirrors}
+
+For the other two theorems we use the symmetry planes of the solid, its \emph{mirrors}. They all contain the centroid. Together they divide the surface into open pieces, the \emph{chambers}; two neighbouring chambers have a common \emph{wall}, which lies in one mirror. We first show that an end point can always be moved a little.
+
+\begin{lemma}\label{l:open}
+If a shortest path visits the faces in a set $S$, there are open sets $U$, $V$ of the surface, not empty, such that every shortest path from a point of $U$ to a point of $V$ visits all faces in $S$.
+\end{lemma}
+\begin{proof}
+Shorten the path a little at both ends such that it still visits all faces in $S$. The new path $g'$, from $x'$ to $y'$, is the only shortest path between its ends, by Lemma~\ref{l:basic}(c), used once for each end. If $x\to x'$ and $y\to y'$, the shortest paths from $x$ to $y$ converge to $g'$. So they finally meet the interior of every face that $g'$ visits.
+\end{proof}
+
+\begin{lemma}\label{l:mirror}
+Let $H$ be a mirror and $g$ a shortest path whose ends are not on $H$. Then $g$ meets $H$ in at most one point, and there it crosses from one side to the other.
+\end{lemma}
+\begin{proof}
+The solid is convex and $H$ passes through its inside, so $H$ cuts the surface in a closed curve $t$. Near a point of $t$ that is not a vertex, the reflection maps the surface to itself and fixes exactly the points of $t$. If this neighbourhood is laid flat, the reflection becomes a reflection of the plane. So $t$ is straight there.
+
+Suppose that $g$ meets $H$ in two points $a$ and $b$. Reflect the part of $g$ between them. The new path is also shortest, and it agrees with $g$ after $b$. By Lemma~\ref{l:basic}(c) it agrees with $g$ everywhere. So the part from $a$ to $b$ lies on~$t$. At $b$ both $g$ and $t$ are straight, so $g$ stays on $t$ as long as it lasts, and its end is on $H$, a contradiction. So there is at most one common point. Near it $g$ and $t$ are two different straight lines, so they cross.
+\end{proof}
+
+\begin{lemma}\label{l:walk}
+If a shortest path visits the faces in a set $S$, there is a shortest path which also visits them and which passes from chamber to chamber through interior points of common walls, crosses no mirror twice, and has its ends inside chambers. It meets each face that it visits inside some chamber.
+\end{lemma}
+\begin{proof}
+Take $U$ and $V$ from Lemma~\ref{l:open}, and a point $x$ of $U$ on no mirror. Two mirrors meet in a line through the centroid, so only finitely many points of the surface lie on several mirrors. Let $m$ be one of them. By Lemma~\ref{l:basic}(d) there are finitely many shortest paths from $x$ to $m$, and by~(c) all prolongations of one of them beyond $m$ as a shortest path lie on one curve. So the points $y$ to which some shortest path from $x$ leads through $m$ lie on finitely many curves of finite length. Choose $y$ in $V$ on none of these curves, for all $m$, and on no mirror. Then a shortest path from $x$ to $y$ meets at most one mirror at a time, and Lemma~\ref{l:mirror} gives the first statement. It meets the mirrors in finitely many points, but every visited face in a piece of positive length. This gives the second one.
+\end{proof}
+
+\section{Regular bipyramids}\label{s:no}
+
+\begin{proof}[Proof of Theorem~\ref{t:no}]
+Let the $n$ sides of the regular polygon $B$ have length 1. The sector over a side consists of the upper and the lower face at this side. The $n$ mirrors through the axis divide every sector into two half-sectors, and these $2n$ half-sectors are the chambers for these mirrors. (Lemma~\ref{l:walk} also holds for a part of the mirrors, with the same proof.)
+
+Suppose that a shortest path visits all faces, and take the path of Lemma~\ref{l:walk}. It passes from half-sector to half-sector, always in the same direction, because turning back means crossing the same wall twice. Each of the $n$ mirrors is crossed at most once. So the path meets at most $n+1$ half-sectors in a row, and these belong to at most $1+\lceil n/2\rceil$ sectors. For $n\ge4$ this is less than $n$, so some faces are not visited.
+
+Let $n=3$. If both heights are equal, the plane of $B$ is a mirror too, and the path crosses it at most once. So at most one of the three sectors has both its faces visited, and at most four faces are visited.
+
+Let $n=3$ and let the heights be different. The path meets four half-sectors, which belong to all three sectors: the second half of a first sector, both halves of a second one, and the first half of a third one. In each sector it visits both faces, each of them in one piece. So it crosses the side of the first sector in a point $x$, then the side of the second sector in $z$, then the side of the third sector in $y$. Let $P$ be the common vertex of the first two sides, and $Q$ that of the last two. Then
+\[
+|Px|\le\tfrac12,\qquad |Pz|<1,\qquad |Qz|<1,\qquad |Qy|\le\tfrac12 .
+\]
+Between $x$ and $z$ the path stays on one side of the plane of $B$, say below, and crosses only the edge from $P$ to the lower apex. Between $z$ and $y$ it stays above and crosses only the edge from $Q$ to the upper apex.
+
+Each face is an isosceles triangle with base 1. Let $A$ be the base angle of the upper faces and $A'$ that of the lower ones. Both lie between $30^\circ$ and $90^\circ$. The part of the path from $x$ to $z$ is a segment in two unfolded lower faces, and it is seen from $P$ under the angle $2A'<180^\circ$. Put $p=|Px|$ and $v=|Pz|$. In two unfolded upper faces there is a segment from $x$ to $z$ too, seen from $P$ under the angle $2A$. It crosses the ray from $P$ to the upper apex at the distance $2pv\cos A/(p+v)$ from $P$. This is less than the length $1/(2\cos A)$ of the edge, because
+\[
+\frac{4pv}{p+v}\cos^2A<4\cdot\frac13\cdot\frac34=1 ,
+\]
+where $pv/(p+v)<1/3$ follows from $p\le\frac12$ and $v<1$. So this segment is a path on the surface. The path from $x$ to $z$ below is a shortest one, so it is not longer, and this means $A'\le A$. The same argument at $Q$, with above and below exchanged, gives $A\le A'$. So $A=A'$, and the heights are equal, a contradiction.
+\end{proof}
+
+\section{Truncated and chamfered solids}\label{s:cut}
+
+\begin{figure}[ht]
+\centering
+\input{fig_cube}
+\caption{The mirrors divide the surface of the cube into 48 chambers, eight on each face. One chamber is shaded. A shortest path crosses every mirror at most once.}
+\label{f:cube}
+\end{figure}
+
+Let $K$ be a regular solid with centre $M$ and with $N$ mirrors, namely 6 for the tetrahedron, 9 for the cube and the octahedron, 15 for the dodecahedron and the icosahedron. The chambers of $K$ are the triangles between the centre of a face $f$, the midpoint of an edge $e$ of this face and an end $v$ of this edge (Figure~\ref{f:cube}). We call the chamber $(f,e,v)$. Crossing a wall changes exactly one of the three. Seen from $M$, the same mirrors divide the surface of a truncated or chamfered solid $K'$ of $K$ into chambers with the same names.
+
+\begin{lemma}\label{l:name}
+Inside the chamber $(f,e,v)$ of $K'$ there are only points of at most two faces: the one that belongs to $f$, and the one that belongs to $v$ (if the vertices are cut) or to $e$ (if the edges are cut).
+\end{lemma}
+\begin{proof}
+The planes of the faces of one kind have a common distance $d$ from $M$. Let $a$ be the unit vector from $M$ to the centre of the face $f$, and $a'$ the one that belongs to another face $f'$. Let $x$ be a point of $K'$ inside the chamber. The point $a'$ is not in the closed chamber region of $(f,e,v)$, so some mirror separates $a'$ from $x$. Reflection of $a'$ in this mirror makes the product $a'\cdot x$ larger. So among all unit vectors of this kind the product with $x$ is largest for $a$ and for no other. If $x$ were on the face that belongs to $f'$, we would have $a'\cdot x=d<a\cdot x$, and $x$ would be cut off by the plane of $f$. The same argument works for edges and for vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cut}]
+Suppose that a shortest path on $K'$ visits all faces, and take the path of Lemma~\ref{l:walk}. It crosses at most $N$ walls, and at each of them one of $f$, $e$, $v$ changes. By Lemma~\ref{l:name} all names of the two kinds in question must occur on the way. If there are $k$ names of one kind and $l$ of the other, at least $(k-1)+(l-1)$ walls are crossed. So $(k-1)+(l-1)\le N$. Here are $N$ and the numbers $(k-1)+(l-1)$:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $N$ & vertices cut & edges cut \\
+\midrule
+tetrahedron & 6 & $3+3=6$ & $3+5=8$ \\
+cube & 9 & $5+7=12$ & $5+11=16$ \\
+octahedron & 9 & $7+5=12$ & $7+11=18$ \\
+dodecahedron & 15 & $11+19=30$ & $11+29=40$ \\
+icosahedron & 15 & $19+11=30$ & $19+29=48$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the truncated tetrahedron is left. There all six walls change $f$ or $v$, so $e$ is always the same edge. But an edge has only two ends, and four vertices must occur. This is a contradiction.
+\end{proof}
+
+\section{How many faces?}\label{s:many}
+
+The same idea gives more than Theorem~\ref{t:cut} needs. A walk through chambers that crosses no mirror twice can meet only a certain number of names. Such a walk is a shortest walk between its first and its last chamber~\cite{Hum}. A program goes through all shortest walks. There are few: at most 286 of the greatest length, for a fixed first chamber. Table~\ref{tab:max} shows the result.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & solid itself & truncated & chamfered \\
+\midrule
+tetrahedron & 4 of 4 & 6 of 8 & 7 of 10 \\
+cube & 4 of 6 & 8 of 14 & 8 of 18 \\
+octahedron & 4 of 8 & 8 of 14 & 9 of 20 \\
+dodecahedron & 6 of 12 & 12 of 32 & 12 of 42 \\
+icosahedron & 7 of 20 & 12 of 32 & 14 of 50 \\
+\bottomrule
+\end{tabular}
+\caption{A shortest path visits at most so many faces, whatever the depth of the cuts is. For the regular solids themselves (first column) these numbers are reached.}
+\label{tab:max}
+\end{table}
+
+So a shortest path on the five regular solids visits at most 4, 4, 4, 6 and 7 faces, and these numbers cannot be improved. In~\cite{src} the greatest number of faces on a shortest path is called the FGG number of the solid, and finding such numbers is named as a goal. For the regular solids this is now done. The archive has a path for each of them. For the truncated and chamfered solids we claim only the upper bounds.
+
+\section{Programs}\label{s:programs}
+
+The proofs of the theorems do not use a computer. Programs were used for the bounds in Table~\ref{tab:max}, and to confirm the examples. They are at
+\begin{center}\url{https://github.com/SeverinVisionary/every-face}\end{center}
+and one command repeats all checks in about a minute.
+
+\paragraph{Shortest paths.} The archive has eleven solids with exact coordinates: the solid of Figure~\ref{f:tip}, the square example, four other bipyramids with up to 16 faces, and the regular solids. For each there are two points and a list of faces. A program unfolds every chain of different faces that a straight segment from the first point can run through, up to the length of the given path. Its numbers are intervals that contain the true values. It proves that the given path is the only shortest one. A second program, in another language and with another way of unfolding, does the same.
+
+\paragraph{Tests.} A program took 300 random bipyramids to which Proposition~\ref{p:tips} applies, with bases of three to six sides. Cases very close to an exception were left out. For each of the 300 it wrote down two points near the apices and the order in which all faces should be visited. Both checkers confirmed all 300. In Dudeney's room the program finds the known answer, 40 feet over five sides. Errors were planted in 166 files, and both checkers refused all of them. The bounds in Table~\ref{tab:max} were computed by two programs. The first uses only the lists of faces. The second finds the mirrors from the exact coordinates and uses the same lists to name the chambers.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{src} E. D. Demaine, M. L. Demaine, D. Eppstein, H. Ito, Y. Katayama, W. Maruyama and Y. Uno, \emph{Geodesic paths passing through all faces on a polyhedron}, in: Discrete and Computational Geometry, Graphs, and Games (JCDCG$^3$ 2022), Lecture Notes in Computer Science 14364, Springer, 2026, 184--209, \url{https://doi.org/10.1007/978-3-032-00281-5_12}.
+\bibitem{Hum} J. E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge University Press, 1990.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+# regular solid with 12 faces, a shortest path through 6 of them
+point 1 1 1
+point 1 1 -1
+point 1 -1 1
+point 1 -1 -1
+point -1 1 1
+point -1 1 -1
+point -1 -1 1
+point -1 -1 -1
+point 0 -1/2+1/2r 1/2+1/2r
+point -1/2+1/2r 1/2+1/2r 0
+point 1/2+1/2r 0 -1/2+1/2r
+point 0 -1/2+1/2r -1/2-1/2r
+point -1/2+1/2r -1/2-1/2r 0
+point -1/2-1/2r 0 -1/2+1/2r
+point 0 1/2-1/2r 1/2+1/2r
+point 1/2-1/2r 1/2+1/2r 0
+point 1/2+1/2r 0 1/2-1/2r
+point 0 1/2-1/2r -1/2-1/2r
+point 1/2-1/2r -1/2-1/2r 0
+point -1/2-1/2r 0 1/2-1/2r
+face 2 10 1 11 17
+face 3 11 1 9 15
+face 5 9 1 10 16
+face 8 18 4 13 19
+face 8 19 7 14 20
+face 8 20 6 12 18
+face 15 9 5 14 7
+face 16 10 2 12 6
+face 17 11 3 13 4
+face 18 12 2 17 4
+face 19 13 3 15 7
+face 20 14 5 16 6
+from 2 13 19 1 1 1
+to 6 1 1 13 22 1
+path 2 9 1 10 8 6

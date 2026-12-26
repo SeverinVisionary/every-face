@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=.73,line join=round]
+\draw[line width=.7pt] (0.000,0.000)--(7.000,0.000)--(8.000,7.000)--cycle;
+\draw[black!55,line width=.4pt] (5.000,1.000)--(0.000,0.000);
+\draw[black!55,line width=.4pt] (5.000,1.000)--(7.000,0.000);
+\draw[black!55,line width=.4pt] (5.000,1.000)--(8.000,7.000);
+\draw[red!75!black,line width=1.1pt] (5.100,1.700)--(5.174,1.348)--(5.246,0.877)--(5.246,0.000);
+\fill[red!75!black] (5.100,1.700) circle(.055);
+\fill (5.000,1.000) circle(.045);
+\node[below left] at (0.000,0.000) {$P$};
+\node[below right] at (7.000,0.000) {$Q$};
+\node[above] at (8.000,7.000) {$R$};
+\node[right=5pt,yshift=4pt] at (5.000,1.020) {$O_1$};
+\node[above left=-1pt] at (5.100,1.700) {$x$};
+\node[below] at (5.246,0.000) {$w$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=.73,line join=round]
+\filldraw[fill=black!4,line width=.5pt] (0.000,0.000)--(-5.000,-1.414)--(2.000,-1.414)--cycle;
+\filldraw[fill=black!4,line width=.5pt] (0.000,0.000)--(2.000,-1.414)--(4.242,5.292)--cycle;
+\filldraw[fill=black!4,line width=.5pt] (0.000,0.000)--(4.242,5.292)--(-5.183,0.375)--cycle;
+\draw[dashed,line width=.5pt] (0.000,0.000)--(0.346,1.970);
+\node[left,yshift=-8pt] at (0.346,1.770) {\small half-way ray};
+\draw[red!75!black,line width=1.1pt] (0.246,0.687)--(0.246,-1.414);
+\fill[red!75!black] (0.246,0.687) circle(.055);
+\fill (0.000,0.000) circle(.045);
+\node[below left] at (-5.000,-1.414) {$P$};
+\node[right] at (2.000,-1.414) {$Q$};
+\node[right] at (4.242,5.292) {$R$};
+\node[left] at (-5.183,0.375) {$P'$};
+\node[right=4pt,yshift=6pt] at (0.000,-0.050) {$O_1$};
+\node[left=4pt] at (0.246,0.687) {$x$};
+\node[below] at (0.246,-1.414) {$w$};
+\end{tikzpicture}

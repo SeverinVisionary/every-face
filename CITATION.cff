@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Can a Shortest Path Visit Every Face?: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  Some bipyramids have a shortest path that visits every face. Regular bipyramids, and truncated or chamfered regular solids with equal cuts, have none. The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - shortest paths
+  - convex polyhedra
+  - bipyramids
+license:
+  - CC-BY-4.0
+  - MIT

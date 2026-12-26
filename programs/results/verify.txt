@@ -1,0 +1,41 @@
+== paths on given solids
+paths/centre_6.txt: path through 12 of 12 faces, length 5.221649, the only shortest one (44 chains): OK
+paths/centre_8.txt: path through 16 of 16 faces, length 6.306164, the only shortest one (89 chains): OK
+paths/pentagon.txt: path through 10 of 10 faces, length 5.523299, the only shortest one (32 chains): OK
+paths/regular_cube.txt: path through 4 of 6 faces, length 3.333333, the only shortest one (26 chains): OK
+paths/regular_dodecahedron.txt: path through 6 of 12 faces, length 3.947509, the only shortest one (88 chains): OK
+paths/regular_icosahedron.txt: path through 7 of 20 faces, length 4.375134, the only shortest one (120 chains): OK
+paths/regular_octahedron.txt: path through 4 of 8 faces, length 1.870829, the only shortest one (30 chains): OK
+paths/regular_tetrahedron.txt: path through 4 of 4 faces, length 2.778952, the only shortest one (12 chains): OK
+paths/square.txt: path through 8 of 8 faces, length 6.046430, the only shortest one (30 chains): OK
+paths/triangle.txt: path through 6 of 6 faces, length 4.202899, the only shortest one (20 chains): OK
+paths/triangle_centre.txt: path through 6 of 6 faces, length 5.618581, the only shortest one (25 chains): OK
+paths/centre_6.txt: path through 12 of 12 faces, length 5.221649, the only shortest one (44 chains): OK
+paths/centre_8.txt: path through 16 of 16 faces, length 6.306164, the only shortest one (89 chains): OK
+paths/pentagon.txt: path through 10 of 10 faces, length 5.523299, the only shortest one (32 chains): OK
+paths/regular_cube.txt: path through 4 of 6 faces, length 3.333333, the only shortest one (26 chains): OK
+paths/regular_dodecahedron.txt: path through 6 of 12 faces, length 3.947509, the only shortest one (88 chains): OK
+paths/regular_icosahedron.txt: path through 7 of 20 faces, length 4.375134, the only shortest one (120 chains): OK
+paths/regular_octahedron.txt: path through 4 of 8 faces, length 1.870829, the only shortest one (30 chains): OK
+paths/regular_tetrahedron.txt: path through 4 of 4 faces, length 2.778952, the only shortest one (12 chains): OK
+paths/square.txt: path through 8 of 8 faces, length 6.046430, the only shortest one (30 chains): OK
+paths/triangle.txt: path through 6 of 6 faces, length 4.202899, the only shortest one (20 chains): OK
+paths/triangle_centre.txt: path through 6 of 6 faces, length 5.618581, the only shortest one (25 chains): OK
+== Table 1
+tetrahedron: 6 mirrors, 16 longest walks; the solid at most 4 of 4; corners cut at most 6 of 8; edges cut at most 7 of 10
+cube: 9 mirrors, 42 longest walks; the solid at most 4 of 6; corners cut at most 8 of 14; edges cut at most 8 of 18
+octahedron: 9 mirrors, 42 longest walks; the solid at most 4 of 8; corners cut at most 8 of 14; edges cut at most 9 of 20
+dodecahedron: 15 mirrors, 286 longest walks; the solid at most 6 of 12; corners cut at most 12 of 32; edges cut at most 12 of 42
+icosahedron: 15 mirrors, 286 longest walks; the solid at most 7 of 20; corners cut at most 12 of 32; edges cut at most 14 of 50
+COUNT OK
+tetrahedron: 6 mirrors, 24 chambers, walks from every chamber: same numbers as count_a.py
+cube: 9 mirrors, 48 chambers, walks from every chamber: same numbers as count_a.py
+octahedron: 9 mirrors, 48 chambers, walks from every chamber: same numbers as count_a.py
+dodecahedron: 15 mirrors, 120 chambers, walks from every chamber: same numbers as count_a.py
+icosahedron: 15 mirrors, 120 chambers, walks from every chamber: same numbers as count_a.py
+SECOND COUNT OK
+== tests
+DUDENEY'S ROOM: 40 feet, five sides, two ways: OK
+DAMAGED FILES ALL REFUSED: 166
+RANDOM BIPYRAMIDS: every predicted path through all faces accepted by both checkers; 120 over 3-gons, 90 over 4-gons, 60 over 5-gons, 30 over 6-gons
+ALL OK

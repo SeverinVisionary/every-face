@@ -1,0 +1,24 @@
+# base with 6 corners, both tips over the centre of gravity (of the area), height 1
+point -6 0 0
+point 6 0 0
+point 163/32 115/64 0
+point 33/8 57/16 0
+point 99/32 339/64 0
+point 2 7 0
+point 63173/87456 411557/174912 1
+point 63173/87456 411557/174912 -1
+face 1 2 7
+face 2 3 7
+face 3 4 7
+face 4 5 7
+face 5 6 7
+face 6 1 7
+face 2 1 8
+face 3 2 8
+face 4 3 8
+face 5 4 8
+face 6 5 8
+face 1 6 8
+from 6 10 1 988
+to 12 1 14 985
+path 6 5 4 3 2 1 7 8 9 10 11 12

@@ -1,0 +1,21 @@
+# bipyramid over a pentagon, both tips near one side
+point 0 0 0
+point 6 0 0
+point 8 4 0
+point 3 8 0
+point -2 5 0
+point 0 1 1/2
+point 5 1 -1/2
+face 1 2 6
+face 2 3 6
+face 3 4 6
+face 4 5 6
+face 5 1 6
+face 2 1 7
+face 3 2 7
+face 4 3 7
+face 5 4 7
+face 1 5 7
+from 5 2 3 395
+to 7 7 4 990
+path 5 4 3 2 1 6 10 9 8 7
